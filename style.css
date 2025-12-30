@@ -1,0 +1,131 @@
+/* --- Variables de Color (Paleta Pastel) --- */
+:root {
+    /* Usamos tonos pastel claros como solicitaste */
+    --color-fondo: #FFFFFF;         /* Blanco puro para el fondo */
+    --color-azul-pastel: #BDE0FE;  /* Un azul cielo pastel */
+    --color-naranja-pastel: #FFDAB9; /* Un naranja durazno pastel */
+    --color-texto: #333;           /* Gris oscuro para buena legibilidad */
+    --color-fondo-caja: #FDFEFE;   /* Un blanco ligeramente azulado para las cajas */
+}
+
+/* --- Estilos Globales --- */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: var(--color-fondo);
+    color: var(--color-texto);
+    line-height: 1.6;
+}
+
+h1, h2, h3 {
+    /* Usamos el azul pastel para los títulos principales */
+    color: #0277BD; /* Un azul un poco más oscuro para contraste del título */
+}
+
+/* --- 1. Estilo del Encabezado --- */
+.encabezado {
+    display: flex; /* Activa Flexbox */
+    align-items: center; /* Centra verticalmente la imagen y el texto */
+    padding: 25px;
+    background-color: var(--color-azul-pastel);
+    /* Un borde inferior con el acento naranja */
+    border-bottom: 4px solid var(--color-naranja-pastel);
+}
+
+.foto-perfil {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%; /* Hace la imagen redonda */
+    border: 3px solid var(--color-fondo); /* Borde blanco */
+    margin-right: 25px; /* Separación entre la foto y el nombre */
+    object-fit: cover; /* Asegura que la imagen cubra el espacio sin deformarse */
+}
+
+.info-encabezado h1 {
+    margin: 0;
+    font-size: 2.5em; /* Tamaño grande para el nombre */
+}
+
+.info-encabezado p {
+    margin: 0;
+    font-size: 1.2em;
+    font-style: italic;
+}
+
+/* --- Contenedor Principal y Secciones --- */
+.contenedor {
+    max-width: 1000px;
+    margin: 20px auto; /* Centra el contenido en la página */
+    padding: 0 15px;
+}
+
+.seccion h2 {
+    border-bottom: 2px solid var(--color-azul-pastel);
+    padding-bottom: 5px;
+    margin-bottom: 20px;
+}
+
+/* --- 2. Estilo del Recuadro de Experiencia --- */
+.caja-experiencia {
+    background-color: var(--color-fondo-caja);
+    border: 1px solid var(--color-azul-pastel);
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05); /* Sombra sutil */
+}
+
+.caja-experiencia h3 {
+    color: var(--color-texto);
+    margin-bottom: 0;
+}
+
+.caja-experiencia p {
+    margin-top: 5px;
+}
+
+.divisor-experiencia {
+    border: none;
+    border-top: 1px dashed var(--color-azul-pastel);
+    margin: 20px 0;
+}
+
+/* --- 3. Estilo de los Links de Evidencia --- */
+.links-evidencia .link-proyecto,
+.links-evidencia .link-github,
+.links-evidencia .link-linkedin {
+    display: block; /* Hace que cada enlace ocupe su propia línea */
+    background-color: var(--color-naranja-pastel);
+    padding: 15px;
+    margin-bottom: 12px;
+    border-radius: 5px;
+    text-decoration: none; /* Quita el subrayado */
+    color: var(--color-texto);
+    border-left: 5px solid #FFA07A; /* Naranja un poco más oscuro */
+    
+    /* Transición suave para el hover */
+    transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+
+/* Efecto al pasar el mouse (hover) */
+.links-evidencia a:hover {
+    transform: translateY(-2px); /* Eleva ligeramente el botón */
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.links-evidencia .link-proyecto p,
+.links-evidencia .link-github p {
+    margin: 5px 0 0 0;
+    font-size: 0.9em;
+}
+
+/* Estilo específico para GitHub y LinkedIn */
+.links-evidencia .link-github {
+    background-color: #E6E6FA; /* Un lila pastel para variar */
+    border-left-color: #9370DB;
+}
+
+.links-evidencia .link-linkedin {
+    background-color: var(--color-azul-pastel);
+    border-left-color: #0077B5;
+}
