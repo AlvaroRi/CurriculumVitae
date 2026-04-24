@@ -27,7 +27,7 @@ h1, h2, h3 {
 .encabezado {
     display: flex; /* Activa Flexbox */
     align-items: center; /* Centra verticalmente la imagen y el texto */
-    padding: 25px;
+    padding: 10px;
     background-color: var(--color-azul-pastel);
     /* Un borde inferior con el acento naranja */
     border-bottom: 4px solid var(--color-naranja-pastel);
@@ -44,7 +44,7 @@ h1, h2, h3 {
 
 .info-encabezado h1 {
     margin: 0;
-    font-size: 2.5em; /* Tamaño grande para el nombre */
+    font-size: 2em; /* Tamaño grande para el nombre */
 }
 
 .info-encabezado p {
@@ -71,17 +71,19 @@ h1, h2, h3 {
     background-color: var(--color-fondo-caja);
     border: 1px solid var(--color-azul-pastel);
     border-radius: 8px;
-    padding: 20px;
+    padding: 10px;
     box-shadow: 0 2px 5px rgba(0,0,0,0.05); /* Sombra sutil */
 }
 
 .caja-experiencia h3 {
     color: var(--color-texto);
     margin-bottom: 0;
+    margin-top: 0;
 }
 
 .caja-experiencia p {
     margin-top: 5px;
+    margin-bottom: 0;
 }
 
 .divisor-experiencia {
@@ -128,4 +130,48 @@ h1, h2, h3 {
 .links-evidencia .link-linkedin {
     background-color: var(--color-azul-pastel);
     border-left-color: #0077B5;
+}
+/* Regla para evitar que las secciones se corten entre páginas del PDF */
+/* Evita que las secciones se corten entre páginas */
+.seccion, .caja-experiencia, .puesto {
+    page-break-inside: avoid;
+    break-inside: avoid;
+}
+
+/* Elimina márgenes extraños al inicio para evitar hojas en blanco */
+html, body {
+    margin: 0;
+    padding: 0;
+}
+
+/* Ocultar el botón de descarga y quitar estilos de link en el PDF */
+/* --- AJUSTES EXCLUSIVOS PARA EL PDF --- */
+@media print {
+    /* 1. Permitimos que las secciones se corten libremente para evitar huecos */
+    .seccion {
+        page-break-inside: auto !important;
+        break-inside: auto !important;
+        margin-bottom: 10px !important;
+        display: block !important;
+    }
+
+    /* 2. Solo evitamos que se corten los artículos pequeños (puestos o proyectos) */
+    /* Si un puesto es muy largo, el navegador lo cortará de forma natural */
+    .puesto, .link-proyecto, .caja-experiencia {
+        page-break-inside: auto !important;
+        break-inside: auto !important;
+        margin-bottom: 5px !important;
+    }
+
+    /* 3. Forzamos al contenedor a subir al máximo */
+    .contenedor {
+        margin-top: 0 !important;
+        padding-top: 0 !important;
+    }
+
+    /* 4. Reducimos el tamaño de la foto para ganar la primera hoja */
+    .foto-perfil {
+        width: 65px !important;
+        height: 65px !important;
+    }
 }
